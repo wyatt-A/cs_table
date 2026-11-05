@@ -60,6 +60,7 @@ pub fn gen_vd_mask(pdf: &[f64]) -> Vec<bool> {
             panic!("failed to generate mask within 10_000 tries");
         }
     }
+
     result
 }
 

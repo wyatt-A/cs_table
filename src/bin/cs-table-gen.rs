@@ -39,7 +39,7 @@ pub struct Args {
     pub tol:Option<usize>,
 
     #[clap(long,short)]
-    /// sample deviation tolerance
+    /// target scanner for alternate txt format
     pub target_scanner:Option<String>,
 
     /// generate a cs table that is a sub-set of a parent table
