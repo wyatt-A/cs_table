@@ -43,10 +43,7 @@ struct Args {
 fn main() {
     let args = Args::parse();
     println!("{:#?}",args);
-
-
-
-
+    
     let mask_dims = ArrayDim::from_shape(&[args.ny,args.nz,args.n_masks]);
     let mut mask_buff = mask_dims.alloc(Complex32::ZERO);
     let pdf = gen_pdf(args.ny, args.nz, args.pa, args.pb, 1./args.accel);
