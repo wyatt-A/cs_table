@@ -3,7 +3,8 @@
 
 use array_lib::ArrayDim;
 use array_lib::io_nifti::write_nifti;
-use rand::RngExt;
+use rand::{RngExt, SeedableRng};
+use rand::rngs::StdRng;
 
 #[cfg(test)]
 mod tests {
@@ -24,13 +25,15 @@ mod tests {
 
         let n_masks = 61;
 
+        let seed = 694354;
+
         let mask_dims = ArrayDim::from_shape(&[nx,ny,n_masks]);
         let mut mask_buff = mask_dims.alloc(0f32);
 
         let pdf = gen_pdf(nx, ny, pa, pb, frac);
 
         mask_buff.par_chunks_exact_mut(nx*ny).for_each(|mask|{
-            let m:Vec<f32> = gen_vd_mask(&pdf).into_iter().map(|x| if x {1.} else {0.0}).collect();
+            let m:Vec<f32> = gen_vd_mask(&pdf,seed).into_iter().map(|x| if x {1.} else {0.0}).collect();
             mask.copy_from_slice(&m);
         });
 
@@ -41,9 +44,9 @@ mod tests {
     }
 }
 
-pub fn gen_vd_mask(pdf: &[f64]) -> Vec<bool> {
+pub fn gen_vd_mask(pdf: &[f64],seed:u64) -> Vec<bool> {
     let n = pdf.iter().sum::<f64>().round() as usize;
-    let mut rng = rand::rng();
+    let mut rng = StdRng::seed_from_u64(seed);
     let mut result = vec![false;pdf.len()];
     let mut z = 0;
 
